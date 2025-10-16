@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng sinh nhật!</title>
+    
+    <style>
+        /*
+         * ======================================
+         * CSS STYLES
+         * ======================================
+         */
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Hiệu ứng sao */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000 url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/123941/star.png') repeat;
+            animation: animateStars 100s linear infinite;
+        }
+
+        @keyframes animateStars {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: -10000px 5000px;
+            }
+        }
+
+        /* Mưa sao băng */
+        .shooting-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #fff;
+            opacity: 0;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(300px, 300px);
+                opacity: 0;
+            }
+        }
+
+        /* Card sinh nhật */
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            max-width: 600px;
+            min-width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px; /* GIỚI HẠN CHIỀU CAO TỐI ĐA CỦA ẢNH */
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 3px solid #ff69b4; 
+        }
+
+        /* Chữ chạy */
+        .text-section h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            border-bottom: 2px dashed #fff;
+            margin-bottom: 20px;
+            position: relative;
+            width: 100%;
+            display: block;
+            min-height: 1.5em;
+        }
+        
+        .running-text-content {
+            display: inline-block;
+            animation: animateText 10s linear infinite;
+            white-space: nowrap; 
+            padding-right: 200%; 
+        }
+
+        @keyframes animateText {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .text-section p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: left; 
+            padding: 0 10px;
+        }
+        
+        /* CSS cho nút Bật/Tắt nhạc */
+        .music-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100; /* Đảm bảo nút nằm trên tất cả */
+            padding: 10px 15px;
+            background-color: #ff69b4; /* Màu hồng */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s;
+        }
+
+        .music-button:hover {
+            background-color: #e55a9b;
+        }
+
+        /* Điều chỉnh cho màn hình nhỏ hơn */
+        @media (max-width: 768px) {
+            .text-section h1 {
+                font-size: 2.2em;
+            }
+            .text-section p {
+                font-size: 1em;
+            }
+            .birthday-card {
+                padding: 15px 20px;
+            }
+            .image-section img {
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="shooting-stars"></div>
+
+    <div class="container">
+        <div class="birthday-card">
+            <div class="image-section">
+                <img src="images/463870846_3985278498415809_2589806768471795717_n.jpg" alt="Ảnh sinh nhật"> 
+            </div>
+            <div class="text-section">
+                <h1>
+                    <span class="running-text-content">Chúc mừng sinh nhật! ✨🎁 Chúc mừng sinh nhật! 🎉🎂 Happy Birthday!</span>
+                </h1>
+                
+                <p>
+                    Hôm nay là một ngày đặc biệt! Chúc công chúa 70kg tuổi mới luôn thật nhiều niềm vui, sức khỏe dồi dào, học tập tốt, thành công rực rỡ kiếm nhiều tiền cho bạn vay và luôn giữ được nụ cười tươi tắn trên môi ❤️
+                </p>
+                <p>
+                    <span style="color: #ff00b7; font-style: italic;">Chúc mọi điều tốt đẹp nhất sẽ đến với con lợn! Happy Birthday!</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <button id="toggle-music" class="music-button">🎵 Bật Nhạc</button>
+
+    <audio id="birthday-song" src="chuc_mung_sinh_nhat_phan_dinh_tung.mp3" loop></audio>
+
+    <script>
+        /*
+         * ======================================
+         * JAVASCRIPT CODE (Đã thêm điều khiển nhạc)
+         * ======================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const shootingStarsContainer = document.querySelector('.shooting-stars');
+            const toggleButton = document.getElementById('toggle-music');
+            const birthdaySong = document.getElementById('birthday-song');
+            const totalStars = 25; 
+            let isPlaying = false;
+
+            function createShootingStar() {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.left = Math.random() * window.innerWidth + 'px';
+                star.style.top = Math.random() * window.innerHeight * 0.5 + 'px'; 
+                const size = Math.random() * 3 + 1; 
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDuration = Math.random() * 2 + 3 + 's'; 
+                star.style.animationDelay = Math.random() * 5 + 's'; 
+                star.style.animationName = 'shootingStar';
+                star.style.animationTimingFunction = 'linear';
+                star.style.animationIterationCount = 'infinite';
+                shootingStarsContainer.appendChild(star);
+            }
+
+            // Tạo các sao băng ban đầu và định kỳ
+            for (let i = 0; i < totalStars; i++) {
+                createShootingStar();
+            }
+            setInterval(createShootingStar, 1500); 
+
+            // Logic điều khiển nút nhạc
+            if (toggleButton && birthdaySong) {
+                
+                // Thử phát nhạc lần đầu (để xử lý trường hợp một số trình duyệt vẫn cho phép autoplay)
+                birthdaySong.play().then(() => {
+                    isPlaying = true;
+                    toggleButton.textContent = '⏸ Tắt Nhạc';
+                }).catch(() => {
+                    // Nếu phát không thành công, vẫn giữ nút là 'Bật Nhạc'
+                    isPlaying = false;
+                });
+                
+                toggleButton.addEventListener('click', () => {
+                    if (isPlaying) {
+                        birthdaySong.pause();
+                        toggleButton.textContent = '🎵 Bật Nhạc';
+                    } else {
+                        birthdaySong.play();
+                        toggleButton.textContent = '⏸ Tắt Nhạc';
+                    }
+                    isPlaying = !isPlaying;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
